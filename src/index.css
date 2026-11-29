@@ -1,4 +1,5 @@
 @import "tailwindcss";
+
 @theme {
   --color-ink: #101b3c;
   --color-night: #101b3c;
@@ -6,24 +7,133 @@
   --color-line: rgba(185, 165, 214, 0.35);
   --color-sand: #fff9f5;
   --color-sand-dim: #cfc3e6;
-  --color-ruby: #e8b04b; /* gold */
+  --color-ruby: #e8b04b;
 }
-[data-theme="light"] { --color-ink: #fff9f5; --color-line: rgba(16, 27, 60, 0.13); --color-sand: #101b3c; --color-sand-dim: #6b5b95; --color-ruby: #d9a24f; }
-body { color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #1d2345, #373c74) fixed; }
-/* Fixed artwork: whole picture, no crop, no zoom, never moves while scrolling */
-body::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 100lvh; z-index: -1; background: url(/bg.webp) center top / contain no-repeat; }
-[data-theme="light"] body { background: linear-gradient(180deg, #fff9f5, #f4dfe7) fixed; }
-[data-theme="light"] body::before { background: linear-gradient(180deg, rgba(255,249,245,.80), rgba(244,223,231,.92)), url(/bg.webp) center top / contain no-repeat; }
-h1 { text-shadow: 0 1px 8px rgba(16, 27, 60, 0.8); }
-.ar { font-family: "Amiri", serif; direction: rtl; line-height: 2; }
 
-/* Cream surfaces (cards, buttons, nav): navy text, solid, no blur */
-.card, .cream { --color-sand: #2b3a67; --color-sand-dim: #6b7391; --color-line: #e3d5bc; --color-ink: #fbf3e4; --color-ruby: #e8b04b; color: #2b3a67; }
-.card .text-ruby, .cream .text-ruby { color: #a5701b; }
-.card { background: #fbf3e4; border: 1px solid #e3d5bc; border-radius: 1.5rem; padding: 1rem; box-shadow: 0 4px 14px rgba(16, 27, 60, 0.25); }
-.btn { @apply px-3 py-2 rounded-xl text-sm inline-flex items-center gap-1 disabled:opacity-40; background: #fbf3e4; color: #2b3a67; border: 1px solid #e3d5bc; }
-.card .btn { background: #f3e8d3; }
-.btn-red { @apply px-4 py-2 rounded-xl font-semibold inline-flex items-center gap-1 disabled:opacity-40; background: #2b3a67; color: #fbf3e4; }
-.inp { @apply rounded-xl px-3 py-2 text-sm; background: #fbf3e4; color: #2b3a67; border: 1px solid #e3d5bc; }
-/* No animation anywhere */
-*, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+[data-theme="light"] {
+  --color-ink: #fff9f5;
+  --color-line: rgba(16, 27, 60, 0.13);
+  --color-sand: #101b3c;
+  --color-sand-dim: #6b5b95;
+  --color-ruby: #d9a24f;
+}
+
+/* Main page */
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--color-sand);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  background: linear-gradient(180deg, #1d2345, #373c74);
+  position: relative;
+  isolation: isolate;
+}
+
+/* Flexible full-screen background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background-image: url("/bg.webp");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+/* Light theme */
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #fff9f5, #f4dfe7);
+}
+
+[data-theme="light"] body::before {
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(255, 249, 245, 0.80),
+      rgba(244, 223, 231, 0.75)
+    ),
+    url("/bg.webp");
+}
+
+/* Arabic text */
+h1 {
+  text-shadow: 0 1px 8px rgba(16, 27, 60, 0.8);
+}
+
+.ar {
+  font-family: "Amiri", serif;
+  direction: rtl;
+  line-height: 2;
+}
+
+/* Cream surfaces */
+.card,
+.cream {
+  --color-sand: #2b3a67;
+  --color-sand-dim: #6b7391;
+  --color-line: #e3d5bc;
+  --color-ink: #fbf3e4;
+  --color-ruby: #e8b04b;
+  color: #2b3a67;
+}
+
+.card .text-ruby,
+.cream .text-ruby {
+  color: #a5701b;
+}
+
+.card {
+  background: #fbf3e4;
+  border: 1px solid #e3d5bc;
+  border-radius: 1.5rem;
+  padding: 1rem;
+  box-shadow: 0 4px 14px rgba(16, 27, 60, 0.25);
+}
+
+.btn {
+  @apply px-3 py-2 rounded-xl text-sm inline-flex items-center gap-1 disabled:opacity-40;
+  background: #fbf3e4;
+  color: #2b3a67;
+  border: 1px solid #e3d5bc;
+}
+
+.card .btn {
+  background: #f3e8d3;
+}
+
+.btn-red {
+  @apply px-4 py-2 rounded-xl font-semibold inline-flex items-center gap-1 disabled:opacity-40;
+  background: #2b3a67;
+  color: #fbf3e4;
+}
+
+.inp {
+  @apply rounded-xl px-3 py-2 text-sm;
+  background: #fbf3e4;
+  color: #2b3a67;
+  border: 1px solid #e3d5bc;
+}
+
+/* Responsive background on phones */
+@media (max-width: 768px) {
+  body::before {
+    background-position: center center;
+    background-size: cover;
+  }
+}
+
+/* No animation */
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
