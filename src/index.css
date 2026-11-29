@@ -9,15 +9,11 @@
   --color-ruby: #e8bc78;
 }
 [data-theme="light"] { --color-ink: #fff9f5; --color-panel: rgba(255, 255, 255, 0.72); --color-line: rgba(16, 27, 60, 0.13); --color-sand: #101b3c; --color-sand-dim: #6b5b95; --color-ruby: #d9a24f; }
-body {
-  color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background-color: #101b3c; background-attachment: fixed;
-  background-image:
-    radial-gradient(1.5px 1.5px at 12% 18%, #fff9 50%, transparent 51%), radial-gradient(1px 1px at 70% 12%, #fff8 50%, transparent 51%),
-    radial-gradient(1.5px 1.5px at 86% 40%, #fff7 50%, transparent 51%), radial-gradient(1px 1px at 30% 62%, #fff6 50%, transparent 51%),
-    radial-gradient(1px 1px at 56% 86%, #fff6 50%, transparent 51%), linear-gradient(180deg, #101b3c 0%, #1f2552 45%, #3b3466 80%, #5a4a7a 100%);
-  transition: color .3s;
-}
-[data-theme="light"] body { background-image: linear-gradient(180deg, #fff9f5 0%, #f4dfe7 60%, #e6d9f2 100%); }
+body { color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #1d2345, #373c74) fixed; transition: color .3s; }
+/* Artwork shown whole: no crop, no zoom, no overlay (dark theme). Cards are translucent glass for readability. */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/bg.webp) center top / contain no-repeat; }
+[data-theme="light"] body { background: linear-gradient(180deg, #fff9f5, #f4dfe7) fixed; }
+[data-theme="light"] body::before { background: linear-gradient(180deg, rgba(255,249,245,.80), rgba(244,223,231,.92)), url(/bg.webp) center top / contain no-repeat; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(.96); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes glow { 50% { box-shadow: 0 0 22px #e8bc7866; } }
@@ -29,3 +25,10 @@ body {
 .inp { @apply border border-line rounded-xl px-3 py-2 text-sm; background: var(--color-ink); color: var(--color-sand); }
 .btn:active, .btn-red:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+       /* Responsive background on phones */
+@media (max-width: 768px) {
+  body::before {
+    background-position: center center;
+    background-size:contain;
+  }
+
