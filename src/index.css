@@ -12,9 +12,21 @@
 body { color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #1d2345, #373c74) fixed; transition: color .3s; }
 /* Artwork shown whole: no crop, no zoom, no overlay (dark theme). Cards are translucent glass for readability. */
 body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/bg.webp) center top / contain no-repeat; }
-[data-theme="light"] body { background: linear-gradient(180deg, #fff9f5, #f4dfe7) fixed; }
-[data-theme="light"] body::before { background: linear-gradient(180deg, rgba(255,249,245,.80), rgba(244,223,231,.92)), url(/bg.webp) center top / contain no-repeat; }
-@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+[data-theme="light"] body {
+  background: linear-gradient(180deg, #1d2345, #373c74) fixed;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+
+  background-image: url("/bg.webp");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
 @keyframes pop { 0% { transform: scale(.96); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes glow { 50% { box-shadow: 0 0 22px #e8bc7866; } }
 .pop { animation: pop .3s ease; }
