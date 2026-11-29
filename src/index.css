@@ -137,3 +137,72 @@ h1 {
   transition: none !important;
   scroll-behavior: auto !important;
 }
+/* =================================
+   NOOR HIFZ - GLASSMORPHISM MODE
+================================= */
+
+/* Glass cards */
+.card,
+.cream {
+  background: rgba(255, 255, 255, 0.12) !important;
+  color: #fff9f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  border-radius: 22px !important;
+  backdrop-filter: blur(15px) saturate(140%);
+  -webkit-backdrop-filter: blur(15px) saturate(140%);
+  box-shadow: 0 8px 32px rgba(10, 15, 45, 0.18) !important;
+}
+
+/* Glass buttons */
+.btn,
+button {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff9f5;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 18px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 15px rgba(10, 15, 45, 0.12);
+}
+
+/* Golden icons */
+.card svg,
+button svg,
+.btn svg {
+  color: #e8b04b;
+}
+
+/* Glass inputs */
+.inp {
+  background: rgba(255, 255, 255, 0.10) !important;
+  color: #fff9f5 !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Glass navigation */
+nav a,
+nav button {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Selected navigation */
+nav a.active,
+nav button.active {
+  background: rgba(232, 176, 75, 0.28);
+  border-color: rgba(232, 176, 75, 0.65);
+}
+
+/* Light theme glass */
+[data-theme="light"] .card,
+[data-theme="light"] .cream,
+[data-theme="light"] .btn {
+  background: rgba(255, 255, 255, 0.38) !important;
+  color: #2b3a67 !important;
+  border-color: rgba(255, 255, 255, 0.65) !important;
+}
