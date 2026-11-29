@@ -9,11 +9,11 @@
   --color-ruby: #e8bc78;
 }
 [data-theme="light"] { --color-ink: #fff9f5; --color-panel: rgba(255, 255, 255, 0.72); --color-line: rgba(16, 27, 60, 0.13); --color-sand: #101b3c; --color-sand-dim: #6b5b95; --color-ruby: #d9a24f; }
-body { color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background: linear-gradient(180deg, #1d2345, #373c74) fixed; transition: color .3s; }
-/* Artwork shown whole: no crop, no zoom, no overlay (dark theme). Cards are translucent glass for readability. */
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url(/bg.webp) center top / contain no-repeat; }
-[data-theme="light"] body { background: linear-gradient(180deg, #fff9f5, #f4dfe7) fixed; }
-[data-theme="light"] body::before { background: linear-gradient(180deg, rgba(255,249,245,.80), rgba(244,223,231,.92)), url(/bg.webp) center top / contain no-repeat; }
+body { color: var(--color-sand); font-family: system-ui, "Segoe UI", sans-serif; background-color: #101b3c; transition: color .3s; }
+/* Fixed artwork behind everything (works on iOS too) + overlay so text stays readable */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, rgba(16,27,60,.30) 0%, rgba(16,27,60,.58) 55%, rgba(16,27,60,.84) 100%), url(/bg.webp) center top / cover no-repeat; }
+[data-theme="light"] body::before { background: linear-gradient(180deg, rgba(255,249,245,.55) 0%, rgba(255,249,245,.82) 55%, rgba(244,223,231,.93) 100%), url(/bg.webp) center top / cover no-repeat; }
 @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes pop { 0% { transform: scale(.96); } 60% { transform: scale(1.04); } 100% { transform: scale(1); } }
 @keyframes glow { 50% { box-shadow: 0 0 22px #e8bc7866; } }
