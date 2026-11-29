@@ -25,3 +25,10 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: 
 .inp { @apply border border-line rounded-xl px-3 py-2 text-sm; background: var(--color-ink); color: var(--color-sand); }
 .btn:active, .btn-red:active { transform: scale(.95); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+       /* Responsive background on phones */
+@media (max-width: 768px) {
+  body::before {
+    background-position: center center;
+    background-size: cover;
+  }
+
